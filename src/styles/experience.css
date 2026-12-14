@@ -94,3 +94,25 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.stage-detail__institution {
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.stage-detail__group {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.stage-detail__summary {
+  font-size: 15px;
+}
+
+.stage-detail__papers {
+  padding-top: 6px;
+}
+
+.stage-detail__journal {
+  font-size: 13px;
+}

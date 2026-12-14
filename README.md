@@ -40,7 +40,7 @@ reproduce; `npm run clean` clears Gatsby's cache when local builds act strangely
 | Name, tagline, intro (also SEO description), browser title      | `content/site.js`                                                                                                                                   |
 | Header links (GitHub, ADS, ResearchGate, ORCID, Mail), ORCID iD | `content/site.js`                                                                                                                                   |
 | Which CV is linked (`cvVersion`)                                | `content/site.js`                                                                                                                                   |
-| CV PDFs                                                         | `content/cv/CV_academic.pdf`, `content/cv/CV_industry.pdf`                                                                                          |
+| CV PDFs (URLs `/cv-academic.pdf`, `/cv-industry.pdf`)           | `static/cv-academic.pdf`, `static/cv-industry.pdf`                                                                                                  |
 | Small UI texts ("Full list on ADS", 404 page, "Posted on")      | `content/site.js` → `ui`                                                                                                                            |
 | Navigation order / labels / default section                     | `content/sections.js`                                                                                                                               |
 | About                                                           | `content/about.js`                                                                                                                                  |
@@ -62,7 +62,6 @@ reproduce; `npm run clean` clears Gatsby's cache when local builds act strangely
 ```
 content/            all text + documents (edit here)
   art/              Art & Science posts (markdown)
-  cv/               CV PDFs
 src/
   pages/            index (home), blog (all posts), 404
   templates/        blog-post (one post)
@@ -70,7 +69,7 @@ src/
   components/       Header, Layout, Seo, SectionNav, Icon, ProjectPreview
   assets/           portrait, preview images, smudgy data
   styles/           CSS (tokens, reset, one file per area)
-static/             copied as-is into the site root
+static/             copied as-is into the site root (CV PDFs, videos)
 scripts/            fetch-publications.mjs (NASA ADS → content/publications.json)
 .github/workflows/  deploy.yml (build + publish), publications.yml (daily ADS refresh)
 gatsby-config.js    plugins, manifest, RSS feed (reads content/site.js)
@@ -93,18 +92,14 @@ Design notes:
 
 Content:
 
-- [ ] `email` in `content/site.js` (currently `[EMAIL]`).
-- [ ] `group` and `summary` for each stage in `content/experience.js`.
+- [ ] Host group at AIP for the Humboldt stage in `content/experience.js` (+ a summary once it starts).
+- [ ] Check the drafted `group`/`summary` texts in `content/experience.js` (written from the CVs).
 - [ ] Real preview images in `src/assets/previews/` (same names; current ones are synthetic
       stand-ins): ember-1 `dm.jpg` + `gas.jpg` of one region; ember-2 `gas.jpg`, `vr.jpg`,
       `temp.jpg`, `hi.jpg` of the same region. ~400×300, toned-down colormaps.
-- [ ] Art & Science descriptions (post frontmatter `description`).
-- [ ] Publications filter policy in `scripts/fetch-publications.mjs` (all / refereed / first-author highlighted).
 
 Ideas (would change URLs or visuals, so not done yet):
 
 - [ ] Post folders with spaces give URLs like `/blog/Cosmic%20Web%20with%20HI/`; rename to kebab-case + redirects.
-- [ ] Serve the CV at a stable URL (e.g. `/cv.pdf`) instead of a hashed one.
 - [ ] `content/art/Cosmic Web with HI/poster.png` is 16 MB; compress it.
 - [ ] Replace react-helmet with Gatsby's Head API.
-- [ ] Move inline `style={{…}}` in JSX into CSS classes.

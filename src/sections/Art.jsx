@@ -6,7 +6,7 @@ import React from 'react';
 const Art = ({ posts = [] }) => (
   <section aria-label="Art & Science" className="art">
     {posts.map(({ node }) => (
-      <figure key={node.fields.slug} style={{ margin: 0 }}>
+      <figure key={node.fields.slug}>
         <Link to={node.fields.slug}>
           {node.frontmatter.thumbnail && (
             <img
@@ -19,9 +19,7 @@ const Art = ({ posts = [] }) => (
           <h3 className="item-title">
             <Link to={node.fields.slug}>{node.frontmatter.title}</Link>
           </h3>
-          <p className="meta" style={{ fontSize: 15 }}>
-            {node.frontmatter.description}
-          </p>
+          <p className="meta art__desc">{node.frontmatter.description}</p>
         </figcaption>
       </figure>
     ))}

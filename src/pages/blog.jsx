@@ -17,7 +17,7 @@ const Blog = ({ data }) => {
     <Layout>
       <Seo title={site.ui.artPageTitle} />
       <Header />
-      <div style={{ paddingTop: 32 }}>
+      <div className="art-page">
         <Art posts={posts} />
       </div>
     </Layout>

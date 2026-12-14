@@ -31,3 +31,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.skill__title {
+  margin-bottom: 6px;
+}
+
+.art figure {
+  margin: 0;
+}
+
+.art__desc {
+  font-size: 15px;
+}
+
+/* /blog/ page: all posts below the header */
+.art-page {
+  padding-top: 32px;
+}

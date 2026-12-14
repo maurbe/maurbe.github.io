@@ -19,7 +19,7 @@ if (!TOKEN) {
 
 const params = new URLSearchParams({
   q: `orcid:${ORCID}`,
-  fl: 'bibcode,title,author,year,pub,doi,doctype,property',
+  fl: 'bibcode,title,author,year,pubdate,pub,doi,doctype,property',
   sort: 'date desc',
   rows: '200',
 });
@@ -41,17 +41,23 @@ const shortAuthors = (list = []) => {
   return `${last(list[0])} et al.`;
 };
 
-// TODO (content): decide the filter — all, refereed only, first-author highlighted.
+// Policy: list everything ADS has for the ORCID, newest first.
 const pubs = (response.docs || []).map((d) => ({
   bibcode: d.bibcode,
   title: (d.title && d.title[0]) || '',
   authors: shortAuthors(d.author),
   year: d.year,
+  date: d.pubdate || `${d.year}-00-00`, // YYYY-MM-DD, DD/MM may be 00
   journal: d.pub || '',
   doi: d.doi ? d.doi[0] : '',
   refereed: (d.property || []).includes('REFEREED'),
   url: `https://ui.adsabs.harvard.edu/abs/${encodeURIComponent(d.bibcode)}/abstract`,
 }));
+
+// Newest first (string compare works for YYYY-MM-DD); ties by bibcode.
+pubs.sort(
+  (a, b) => b.date.localeCompare(a.date) || b.bibcode.localeCompare(a.bibcode)
+);
 
 await writeFile(OUT, `${JSON.stringify(pubs, null, 2)}\n`);
 console.log(`Wrote ${pubs.length} publications to ${OUT.pathname}`);

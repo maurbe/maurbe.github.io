@@ -94,25 +94,17 @@ const Experience = () => {
             {fmt(s.start)} – {s.end ? fmt(s.end) : 'present'}
           </p>
           <div>
-            <p className="meta" style={{ marginBottom: 14, fontSize: 15 }}>
-              {s.institution}
-            </p>
-            {s.group && (
-              <p className="text" style={{ color: 'var(--ink)', fontSize: 15 }}>
-                {s.group}
-              </p>
-            )}
+            <p className="meta stage-detail__institution">{s.institution}</p>
+            {s.group && <p className="text stage-detail__group">{s.group}</p>}
             {s.summary && (
-              <p className="text" style={{ fontSize: 15 }}>
-                {s.summary}
-              </p>
+              <p className="text stage-detail__summary">{s.summary}</p>
             )}
           </div>
-          <div style={{ paddingTop: 6 }}>
+          <div className="stage-detail__papers">
             {papers.slice(0, 4).map((p) => (
               <p key={p.bibcode || p.title} className="stage-detail__paper">
                 <a href={p.url}>{p.title}</a>{' '}
-                <span className="meta" style={{ fontSize: 13 }}>
+                <span className="meta stage-detail__journal">
                   {p.journal} {p.year}
                 </span>
               </p>

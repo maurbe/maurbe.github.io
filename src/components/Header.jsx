@@ -3,15 +3,14 @@ import React from 'react';
 import { StaticImage } from 'gatsby-plugin-image';
 
 import site from '../../content/site';
-import cvAcademic from '../../content/cv/CV_academic.pdf';
-import cvIndustry from '../../content/cv/CV_industry.pdf';
 import Icon from './Icon';
 
-const CVS = { academic: cvAcademic, industry: cvIndustry };
+// Stable CV URLs: files in static/ are served from the site root.
+const CVS = { academic: '/cv-academic.pdf', industry: '/cv-industry.pdf' };
 
 // Portrait, name, tagline, intro and profile links (texts: content/site.js).
 const Header = () => {
-  const cv = CVS[site.cvVersion] || cvAcademic;
+  const cv = CVS[site.cvVersion] || CVS.academic;
   const links = [
     site.github && { icon: 'github', label: 'GitHub', href: site.github },
     { icon: 'cv', label: 'CV', href: cv, newTab: true },

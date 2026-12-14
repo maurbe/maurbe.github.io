@@ -52,3 +52,13 @@
   padding-left: 1.25rem;
   border-left: 3px solid var(--rule);
 }
+
+/* 404 page */
+.post-title--flush {
+  margin-top: 0;
+}
+
+.text-link {
+  color: var(--ink);
+  text-decoration: underline;
+}

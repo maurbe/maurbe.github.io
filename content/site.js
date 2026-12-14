@@ -13,10 +13,11 @@ module.exports = {
   tagline: `Astrophysicist & data scientist · Humboldt Fellow at AIP Potsdam`,
   // Intro under the tagline; also the SEO/meta description
   description: `Humboldt Fellow with research experience in numerical galaxy formation, high-performance computing and data science, based at AIP in Potsdam, Germany. My interests focus on numerical and visualization methods, machine learning applications and AI integration for scientific analysis pipelines.`,
-  // Which CV the CV link opens: 'academic' or 'industry' (PDFs in content/cv/)
+  // Which CV the CV link opens: 'academic' → /cv-academic.pdf, 'industry' → /cv-industry.pdf
+  // (files: static/cv-academic.pdf, static/cv-industry.pdf)
   cvVersion: `academic`,
-  // TODO: real address (the Mail link is shown only when this is set)
-  email: `[EMAIL]`,
+  // Mail link in the header (hidden when empty)
+  email: `mauro.bernardini1313@gmail.com`,
   // ORCID iD: used for the ADS + ORCID links and by scripts/fetch-publications.mjs
   orcidId,
   // Profile links in the header (remove one to hide it)
