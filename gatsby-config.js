@@ -6,11 +6,16 @@ module.exports = {
     name: 'Mauro Bernardini',
     // Main Site Title
     title: `Portfolio`,
+    // Line under the name in the header
+    tagline: `Astrophysicist & data scientist · Humboldt Fellow at AIP Potsdam`,
+    // Which CV the CV link opens: 'academic' or 'industry' (both PDFs stay in src/documents)
+    cvVersion: `academic`,
+    // TODO: real address
+    email: `[EMAIL]`,
+    // ORCID iD used by scripts/fetch-publications.mjs
+    orcidId: `0000-0002-2930-9509`,
     // Description that goes under your name in main bio
-    description: `Humboldt Fellow with research experience in Numerical Galaxy Formation, High-Performance Computing, 
-    and Data Science based at AIP in Potsdam, Germany 🇩🇪. 
-    My interests focus on numerical and visualization methods, Machine Learning applications and AI integration 
-    for scientific analysis pipelines.`,
+    description: `Humboldt Fellow with research experience in numerical galaxy formation, high-performance computing and data science, based at AIP in Potsdam, Germany. My interests focus on numerical and visualization methods, machine learning applications and AI integration for scientific analysis pipelines.`,
     // Optional: Twitter account handle
     // author: `@rfitzio`,
     // Optional: Github account URL
@@ -21,16 +26,17 @@ module.exports = {
     // Optional: LinkedIn account URL
     // linkedin: `https://github.com/RyanFitzgerald/devfolio`,
     // Content of the About Me section
-    about: `Hi there, I am an astrophysicist and data scientist by training with a passion for coding and everything AI-related.
-    I love to explore new ways to visualize complex data sets and research results, 
+    about: `Hi there, I am an astrophysicist and data scientist by training, with a passion for coding and everything AI-related.`,
+    aboutBody: `I love to explore new ways to visualize complex data sets and research results, 
     with a focus on design and simplicity.
-    Find out more through my CV above or the projects section below.
+    Find out more through my CV or the projects section.
     In my free time you will probably find me outdoors, training handstands or reading a good book.
     Feel free to reach out, whether it's serious business or just for a friendly hi!`,
     // Optional: List your projects, they must have `name` and `description`. `link` is optional.
     projects: [
       {
         name: 'ember-1',
+        preview: 'ember1',
         description:
           'A research project where I deployed neural networks to emulate the most expensive part of hydrodynamical simulations of galaxy formation: baryons! \
           While ember-1 achieves similar accuracy, it is over 30,000 times faster compared to the full simulation. \
@@ -39,6 +45,7 @@ module.exports = {
       },
       {
         name: 'ember-2',
+        preview: 'ember2',
         description:
           'The successor of ember-1, extending the framework to large simulation times and more emulated baryon channels. \
            Bigger, better, faster, and a little bit smarter too! \
@@ -47,6 +54,7 @@ module.exports = {
       },
       {
         name: 'smudgy',
+        preview: 'smudgy',
         description:
           'A python package to visualize simulation data. The package provides particle-to-grid operations using Smoothed Particle Hydrodynamics.\
           Runs on laptops and HPC environments, with CPU and GPU support.\
@@ -56,26 +64,44 @@ module.exports = {
       },
     ],
     // Optional: List your experience, they must have `name` and `description`. `link` is optional.
+    // Experience timeline. start/end are YYYY-MM (end: null = ongoing).
+    // TODO: fill group + summary for each stage.
     experience: [
       {
-        name: 'Humboldt Research Fellow in Galaxy Formation',
-        description: 'Leibniz-Institut für Astrophysik Potsdam, July 2026 - present',
-        link: 'https://orcid.org/0000-0002-2930-9509',
-      },
-      {
-        name: 'Postdoctoral Researcher in Galaxy Formation',
-        description: 'University of Zurich, December 2023 - December 2025',
-        link: 'https://orcid.org/0000-0002-2930-9509',
-      },
-      {
-        name: 'PhD in Data Science and Astrophysics',
-        description: 'University of Zurich, October 2019 - October 2023',
-        link: 'https://orcid.org/0000-0002-2930-9509',
-      },
-      {
+        label: 'MSc',
         name: 'Master of Natural Sciences in Physics',
-        description: 'University of Zurich, September 2013 - September 2019',
-        link: 'https://orcid.org/0000-0002-2930-9509',
+        institution: 'University of Zurich',
+        start: '2013-09',
+        end: '2019-09',
+        group: '',
+        summary: '',
+      },
+      {
+        label: 'PhD',
+        name: 'PhD in Data Science and Astrophysics',
+        institution: 'University of Zurich',
+        start: '2019-10',
+        end: '2023-10',
+        group: '',
+        summary: '',
+      },
+      {
+        label: 'Postdoc',
+        name: 'Postdoctoral Researcher in Galaxy Formation',
+        institution: 'University of Zurich',
+        start: '2023-12',
+        end: '2025-12',
+        group: '',
+        summary: '',
+      },
+      {
+        label: 'Research Fellow',
+        name: 'Humboldt Research Fellow in Galaxy Formation',
+        institution: 'Leibniz-Institut für Astrophysik Potsdam',
+        start: '2026-07',
+        end: null,
+        group: '',
+        summary: '',
       },
     ],
     // Optional: List your skills, they must have `name` and `description`.
@@ -86,7 +112,7 @@ module.exports = {
           'Python, C, C++, Cython, SQL, Bash, HTML, CSS',
       },
       {
-        name: 'Frameworks & Libraries',
+        name: 'Frameworks & libraries',
         description: 'Git, Conda, VS-Code, TensorFlow, Keras, PyTorch, LibTorch, Lightning, Plotly',
       },
       {

@@ -1,22 +1,121 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 
-import Section from '../section';
-import SummaryItem from '../summary-item';
+// Bar widths use square-root compression of each stage's duration:
+// order and "longer is wider" are kept, but a 6-year stage is ~1.7x a 2-year
+// one instead of 3x. An ongoing stage counts as at least one year.
+const GAP = 0.5; // % between bars
 
-const SectionExperience = ({ experience }) => {
-  if (!experience.length) return null;
+const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const parse = (ym) => {
+  const [y, m] = ym.split('-').map(Number);
+  return { y, m };
+};
+const fmt = (ym) => {
+  const { y, m } = parse(ym);
+  return `${MONTHS[m - 1]} ${y}`;
+};
+const years = (start, end) => {
+  const a = parse(start);
+  const now = new Date();
+  const b = end ? parse(end) : { y: now.getFullYear(), m: now.getMonth() + 1 };
+  return Math.max(1, b.y - a.y + (b.m - a.m) / 12);
+};
+
+export const layoutStages = (stages) => {
+  const roots = stages.map((s) => Math.sqrt(years(s.start, s.end)));
+  const total = roots.reduce((a, b) => a + b, 0);
+  const avail = 100 - GAP * (stages.length - 1);
+  let left = 0;
+  return stages.map((s, i) => {
+    const width = (roots[i] / total) * avail;
+    const out = { ...s, left, width };
+    left += width + GAP;
+    return out;
+  });
+};
+
+const SectionExperience = ({ experience = [], publications = [] }) => {
+  // chronological order, oldest first
+  const stages = useMemo(
+    () =>
+      layoutStages(
+        [...experience].sort((a, b) => (a.start < b.start ? -1 : 1))
+      ),
+    [experience]
+  );
+  const [active, setActive] = useState(stages.length - 1);
+  const s = stages[active];
+
+  // papers whose year falls inside the stage
+  const papers = s
+    ? publications.filter((p) => {
+        const y = Number(p.year);
+        const from = parse(s.start).y;
+        const to = s.end ? parse(s.end).y : 9999;
+        return y >= from && y <= to;
+      })
+    : [];
 
   return (
-    <Section title="Experience">
-      {experience.map((item) => (
-        <SummaryItem
-          key={item.name}
-          name={item.name}
-          description={item.description}
-          link={item.link}
-        />
-      ))}
-    </Section>
+    <section aria-label="Experience">
+      <div className="timeline">
+        {stages.map((st, i) => (
+          <button
+            key={st.name}
+            type="button"
+            className="stage"
+            aria-pressed={active === i}
+            aria-label={`${st.name}, ${fmt(st.start)} – ${
+              st.end ? fmt(st.end) : 'present'
+            }`}
+            onClick={() => setActive(i)}
+            style={{ left: `${st.left}%`, width: `${st.width}%` }}
+          >
+            <span className="stage__label">{st.label}</span>
+            <span className="stage__bar">
+              <span className="stage__year">
+                {parse(st.start).y}
+                {st.end ? '' : ' – now'}
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {s && (
+        <div className="stage-detail">
+          <h3 className="stage-detail__title">{s.name}</h3>
+          <p className="stage-detail__dates">
+            {fmt(s.start)} – {s.end ? fmt(s.end) : 'present'}
+          </p>
+          <div>
+            <p className="meta" style={{ marginBottom: 14, fontSize: 15 }}>
+              {s.institution}
+            </p>
+            {s.group && (
+              <p className="text" style={{ color: 'var(--ink)', fontSize: 15 }}>
+                {s.group}
+              </p>
+            )}
+            {s.summary && (
+              <p className="text" style={{ fontSize: 15 }}>
+                {s.summary}
+              </p>
+            )}
+          </div>
+          <div style={{ paddingTop: 6 }}>
+            {papers.slice(0, 4).map((p) => (
+              <p key={p.bibcode || p.title} className="stage-detail__paper">
+                <a href={p.url}>{p.title}</a>{' '}
+                <span className="meta" style={{ fontSize: 13 }}>
+                  {p.journal} {p.year}
+                </span>
+              </p>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
   );
 };
 

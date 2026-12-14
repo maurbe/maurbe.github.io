@@ -1,20 +1,16 @@
 import React from 'react';
 
-import Section from '../section';
-import SummaryItem from '../summary-item';
-
-const SectionSkills = ({ skills }) => {
-  return (
-    <Section title="Skills">
-      {skills.map((skill) => (
-        <SummaryItem
-          key={skill.name}
-          name={skill.name}
-          description={skill.description}
-        />
-      ))}
-    </Section>
-  );
-};
+const SectionSkills = ({ skills = [] }) => (
+  <section aria-label="Skills" className="grid-2">
+    {skills.map((s) => (
+      <div key={s.name}>
+        <h3 className="item-title" style={{ marginBottom: 6 }}>
+          {s.name}
+        </h3>
+        <p className="text">{s.description}</p>
+      </div>
+    ))}
+  </section>
+);
 
 export default SectionSkills;

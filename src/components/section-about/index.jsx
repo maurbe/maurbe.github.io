@@ -1,15 +1,10 @@
 import React from 'react';
 
-import Section from '../section';
-
-const SectionAbout = ({ about }) => {
-  return (
-    <Section title="About Me">
-      <div className="mb-6">
-        <p>{about}</p>
-      </div>
-    </Section>
-  );
-};
+const SectionAbout = ({ about, aboutBody }) => (
+  <section aria-label="About">
+    <p className="lede">{about}</p>
+    {aboutBody && <p className="text">{aboutBody}</p>}
+  </section>
+);
 
 export default SectionAbout;

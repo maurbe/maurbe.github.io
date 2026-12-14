@@ -1,58 +1,55 @@
 import { graphql } from 'gatsby';
 import React from 'react';
 
-import BlogPosts from '../components/blog-posts';
 import Header from '../components/header';
 import Layout from '../components/layout';
+import SectionArt from '../components/section-art';
 import SEO from '../components/seo';
-import NotFound from '../pages/404';
+import NotFound from './404';
 
-const Index = ({ data }) => {
+// All Art & Science posts on one page (the home page shows them in a section).
+const Blog = ({ data }) => {
   const posts = data.allMarkdownRemark.edges;
-  const noBlog = !posts || !posts.length;
-
-  if (!posts || !posts.length) {
-    return <NotFound />;
-  }
+  if (!posts.length) return <NotFound />;
 
   return (
     <Layout>
-      <SEO title="Blog" />
+      <SEO title="Art & Science" />
       <Header metadata={data.site.siteMetadata} />
-      {!noBlog && <BlogPosts posts={posts} />}
+      <div style={{ paddingTop: 32 }}>
+        <SectionArt posts={posts} />
+      </div>
     </Layout>
   );
 };
 
-export default Index;
+export default Blog;
 
 export const pageQuery = graphql`
   query {
     site {
       siteMetadata {
         name
-        title
+        tagline
         description
-        about
-        author
+        cvVersion
+        email
         github
-        linkedin
         ads
         researchgate
         orcid
       }
     }
-    allMarkdownRemark(sort: { fields: [frontmatter___date], order: DESC }) {
+    allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {
       edges {
         node {
-          excerpt
           fields {
             slug
           }
           frontmatter {
-            date(formatString: "MMMM DD, YYYY")
             title
             description
+            thumbnail
           }
         }
       }

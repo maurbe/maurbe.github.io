@@ -5,25 +5,17 @@ import Header from '../components/header';
 import Layout from '../components/layout';
 import SEO from '../components/seo';
 
-const classes = {
-  wrapper: 'mt-16 blog-content',
-  title: 'mt-16 text-4xl text-gray-900 font-bold',
-  date: 'text-gray-600 font-light',
-};
-
 const BlogPost = ({ data }) => {
   const post = data.markdownRemark;
 
   return (
     <Layout>
-      <Header metadata={data.site.siteMetadata} />
       <SEO title={post.frontmatter.title} />
-      <h1 className={classes.title}>{post.frontmatter.title}</h1>
-      <p className={classes.date}>
-        Posted on {post.frontmatter.date}
-      </p>
+      <Header metadata={data.site.siteMetadata} />
+      <h1 className="post-title">{post.frontmatter.title}</h1>
+      <p className="meta">Posted on {post.frontmatter.date}</p>
       <div
-        className={classes.wrapper}
+        className="blog-content"
         dangerouslySetInnerHTML={{ __html: post.html }}
       />
     </Layout>
@@ -37,12 +29,11 @@ export const pageQuery = graphql`
     site {
       siteMetadata {
         name
-        title
+        tagline
         description
-        about
-        author
+        cvVersion
+        email
         github
-        linkedin
         ads
         researchgate
         orcid
