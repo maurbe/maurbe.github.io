@@ -1,10 +1,10 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 
-// Light theme only for now. Dark tokens exist in src/styles/tokens.css ([data-theme='dark']).
+// Theme (data-theme on <html>): set by gatsby-ssr.js + ThemeToggle.
 const Layout = ({ children }) => (
   <>
-    <Helmet htmlAttributes={{ 'data-theme': 'light' }}>
+    <Helmet>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link

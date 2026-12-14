@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 
 import experience from '../../content/experience';
 import publications from '../../content/publications.json';
-import { journalAbbrev, monthYear, paperLinkClass } from '../components/paper';
+import Authors from '../components/Authors';
+import { journalAbbrev, monthYear } from '../components/paper';
 
 // Texts: content/experience.js
 //
@@ -39,6 +40,16 @@ export const layoutStages = (stages) => {
     return out;
   });
 };
+
+// optional link around a detail line (nameUrl, institutionUrl, groupUrl)
+const Linked = ({ href, children }) =>
+  href ? (
+    <a className="detail-link" href={href}>
+      {children}
+    </a>
+  ) : (
+    children
+  );
 
 const Experience = () => {
   // chronological order, oldest first
@@ -91,12 +102,41 @@ const Experience = () => {
       {s && (
         <div className="stage-detail">
           <div className="stage-detail__main">
-            <h3 className="stage-detail__title">{s.name}</h3>
-            <p className="stage-detail__institution">{s.institution}</p>
-            {s.group && <p className="stage-detail__group">{s.group}</p>}
-            {s.summary && (
-              <p className="stage-detail__summary">{s.summary}</p>
+            <h3 className="stage-detail__title">
+              <Linked href={s.nameUrl}>{s.name}</Linked>
+            </h3>
+            <p className="stage-detail__institution">
+              <Linked href={s.institutionUrl}>{s.institution}</Linked>
+            </p>
+            {s.group && (
+              <p className="stage-detail__group">
+                <Linked href={s.groupUrl}>{s.group}</Linked>
+              </p>
             )}
+            {s.supervisors && (
+              <p className="stage-detail__people">
+                <span className="kicker">
+                  {s.supervisors.includes(',') ? 'Supervisors' : 'Supervisor'}
+                </span>
+                {s.supervisors}
+              </p>
+            )}
+            {s.host && (
+              <p className="stage-detail__people">
+                <span className="kicker">Host</span>
+                {s.host}
+              </p>
+            )}
+            {s.thesis && (
+              <div className="thesis">
+                <p className="kicker kicker--accent">{s.thesis.kind}</p>
+                <p className="thesis__title">{s.thesis.title}</p>
+                {s.thesis.text && (
+                  <p className="thesis__text">{s.thesis.text}</p>
+                )}
+              </div>
+            )}
+            {s.summary && <p className="stage-detail__summary">{s.summary}</p>}
           </div>
           <div className="stage-detail__side">
             <p className="stage-detail__dates">
@@ -106,11 +146,14 @@ const Experience = () => {
               <p key={p.bibcode || p.title} className="stage-detail__paper">
                 <span className="stage-detail__month">{monthYear(p)}</span>
                 <span>
-                  <a className={paperLinkClass(p)} href={p.url}>
+                  <a className="paper-link" href={p.url}>
                     {p.title}
                   </a>
-                  <span className="stage-detail__journal">
-                    {journalAbbrev(p)}
+                  <span className="stage-detail__authors">
+                    <Authors paper={p} />
+                    <span className="stage-detail__journal">
+                      {journalAbbrev(p)}
+                    </span>
                   </span>
                 </span>
               </p>

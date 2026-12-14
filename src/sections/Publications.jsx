@@ -3,7 +3,7 @@ import React from 'react';
 import publications from '../../content/publications.json';
 import site from '../../content/site';
 import Icon from '../components/Icon';
-import { isFirstAuthor, paperLinkClass } from '../components/paper';
+import Authors from '../components/Authors';
 
 // Entries come from content/publications.json, written by
 // scripts/fetch-publications.mjs (NASA ADS, by ORCID) — see README.
@@ -14,16 +14,12 @@ const Publications = () => (
         <span className="meta">{p.year}</span>
         <div>
           <h3 className="item-title">
-            <a
-              className={paperLinkClass(p)}
-              href={p.url}
-              title={isFirstAuthor(p) ? 'First author' : undefined}
-            >
+            <a className="paper-link" href={p.url}>
               {p.title}
             </a>
           </h3>
           <p className="meta">
-            {p.authors} · <i>{p.journal}</i>
+            <Authors paper={p} /> · <i>{p.journal}</i>
             {p.doi && <span className="pub__doi"> · {p.doi}</span>}
           </p>
         </div>

@@ -7,12 +7,18 @@
   padding-top: 32px;
 }
 
+/* left column: section nav + theme toggle */
+.side {
+  flex: 1 1 174px;
+  max-width: 174px;
+  /* pulls the first nav label up so its text lines up with the first line
+     of the section text on the right (buttons are 44px tall, text centred) */
+  margin-top: -7px;
+}
+
 .nav {
   display: flex;
   flex-direction: column;
-  flex: 1 1 174px;
-  max-width: 174px;
-  margin-top: -12px;
 }
 
 .nav button {
@@ -43,15 +49,46 @@
 }
 
 @media (max-width: 760px) {
+  .side {
+    max-width: none;
+    margin-top: 0;
+  }
   .nav {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0 20px;
-    max-width: none;
-    margin-top: 0;
   }
   .nav button {
     border-top: 0;
+  }
+}
+
+/* minimal light/dark switch below the nav */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font: 600 11px/1 var(--font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--ink);
+}
+.theme-toggle--pending {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  .theme-toggle {
+    margin-top: 0;
   }
 }
 

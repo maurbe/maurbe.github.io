@@ -1,7 +1,7 @@
 // Helpers shared by the Publications and Experience sections.
 import site from '../../content/site';
 
-const LAST_NAME = site.name.split(' ').pop().toLowerCase();
+export const LAST_NAME = site.name.split(' ').pop().toLowerCase();
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 
 // First author: flag from the fetch script, else the short author string
@@ -21,6 +21,3 @@ export const monthYear = (p) => {
 // "2024arXiv240112345B" -> "arXiv", "2025A&A...690A..12B" -> "A&A".
 export const journalAbbrev = (p) =>
   p.bibcode ? p.bibcode.slice(4, 9).replace(/\.+$/, '') : p.journal || '';
-
-export const paperLinkClass = (p) =>
-  `paper-link${isFirstAuthor(p) ? ' paper-link--first' : ''}`;

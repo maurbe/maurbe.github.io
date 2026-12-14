@@ -1,4 +1,10 @@
 /* ---------- base ---------- */
+/* always reserve the scrollbar's space, so switching between short and
+   long sections doesn't shift the page sideways */
+html {
+  scrollbar-gutter: stable;
+}
+
 html,
 body {
   background: var(--bg);

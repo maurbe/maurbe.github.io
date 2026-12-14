@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------
- * Design tokens. Light only for now; the dark block is kept for later
- * (enable by setting data-theme="dark" or "auto" on <html>).
+ * Design tokens: light (default) and dark. data-theme on <html> is set
+ * before paint by gatsby-ssr.js and switched by ThemeToggle.
  * Palette: slate (sub-header + timeline colours).
  * ------------------------------------------------------------------ */
 :root,
@@ -20,6 +20,7 @@
   --wsel: #1d4ed8;
   --won: #ffffff;
   --font: 'IBM Plex Sans', system-ui, sans-serif;
+  color-scheme: light;
 }
 
 [data-theme='dark'] {
@@ -35,4 +36,5 @@
   --whover: #2e3542;
   --wsel: #8fb0ff;
   --won: #0d0f14;
+  color-scheme: dark;
 }

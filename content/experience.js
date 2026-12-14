@@ -1,16 +1,38 @@
 // Experience timeline. start/end are YYYY-MM (end: null = ongoing).
-// `label` is shown above the bar; name/institution/group/summary below when selected.
-// group/summary drafted from the CVs (static/cv-*.pdf) — DRAFT: check wording.
+// `label` is shown above the bar; the rest below when the stage is selected:
+//   name, institution, group, supervisors or host, thesis { kind, title, text },
+//   summary (all optional except name/institution). Optional links:
+//   nameUrl, institutionUrl, groupUrl.
+// Texts drafted from the CVs (static/cv-*.pdf) — DRAFT: check wording.
 module.exports = [
   {
-    label: 'MSc',
-    name: 'Master of Natural Sciences in Physics',
+    label: 'BSc',
+    name: 'Bachelor of Science in Physics',
     institution: 'University of Zurich',
     start: '2013-09',
+    end: '2017-08', // DRAFT: CV says 2013 - 2017, months guessed
+    group: 'Department of Astrophysics',
+    supervisors: 'Prasenjit Saha',
+    thesis: {
+      kind: 'Bachelor thesis',
+      title: 'Characterization of the local velocity field with TGAS-RAVE',
+      text: 'Galactic dynamics from a subset of the GAIA catalogue, searching for new stellar streams.',
+    },
+  },
+  {
+    label: 'MSc',
+    name: 'Master of Science in Astrophysics',
+    institution: 'University of Zurich',
+    start: '2017-09', // DRAFT: CV says 2017 - 2019, months guessed
     end: '2019-09',
-    group: 'Thesis supervisors: Lucio Mayer (MSc), Prasenjit Saha (BSc)',
-    summary:
-      'Bachelor thesis on the local stellar velocity field from GAIA TGAS-RAVE data, searching for new stellar streams. Master thesis "Thinking inside the box": deep learning to identify dark matter haloes in cosmological simulations.',
+    group: 'Department of Astrophysics',
+    supervisors: 'Lucio Mayer',
+    thesis: {
+      kind: 'Master thesis',
+      title:
+        'Thinking inside the box: Machine Learning applications in cosmological structure formation',
+      text: 'Deep learning on cosmological simulations to identify dark matter haloes.',
+    },
   },
   {
     label: 'PhD',
@@ -18,10 +40,15 @@ module.exports = [
     institution: 'University of Zurich',
     start: '2019-10',
     end: '2023-10',
-    group:
-      'Supervisors: Robert Feldmann, Lucio Mayer, Jan Dirk Wegner · Department of Astrophysics',
+    group: 'Department of Astrophysics',
+    supervisors: 'Robert Feldmann, Lucio Mayer, Jan Dirk Wegner',
+    thesis: {
+      kind: 'PhD thesis',
+      title: 'Emulating Cosmic Gas with generative Deep Learning',
+      text: 'Deep learning at the interface between simulations and observations: dark matter, cosmic gas and HI.',
+    },
     summary:
-      'Thesis "Emulating Cosmic Gas with generative Deep Learning". Trained neural networks to find the Lagrangian patches in the initial conditions that later collapse into haloes, then built EMBER, a field-level emulator that paints cosmic gas and HI onto dark matter simulations.',
+      'Trained neural networks to find the Lagrangian patches in the initial conditions that later collapse into haloes, then built EMBER, a field-level emulator that paints cosmic gas and HI onto dark matter simulations.',
   },
   {
     label: 'Postdoc',
@@ -36,11 +63,15 @@ module.exports = [
   {
     label: 'Research Fellow',
     name: 'Humboldt Research Fellow in Galaxy Formation',
+    nameUrl:
+      'https://www.humboldt-foundation.de/vernetzen/recherche-im-humboldt-netzwerk/einzelansicht/1263994/dr-mauro-bernardini',
     institution: 'Leibniz-Institut für Astrophysik Potsdam',
+    institutionUrl: 'https://www.aip.de/de/members/mauro-bernardini/',
     start: '2026-07',
     end: null,
-    // TODO: host group at AIP (not found in the CVs or online)
-    group: '',
+    group: 'Cosmology and High-Energy Astrophysics',
+    groupUrl: 'https://www.aip.de/en/research/cosmology/members/',
+    host: 'Rainer Weinberger',
     summary: '',
   },
 ];

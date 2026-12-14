@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import Layout from '../components/Layout';
 import SectionNav from '../components/SectionNav';
 import Seo from '../components/Seo';
+import ThemeToggle from '../components/ThemeToggle';
 import About from '../sections/About';
 import Art from '../sections/Art';
 import Experience from '../sections/Experience';
@@ -53,7 +54,10 @@ const Index = ({ data }) => {
       <Seo />
       <Header />
       <div className="body">
-        <SectionNav active={active} onSelect={select} sections={sections} />
+        <div className="side">
+          <SectionNav active={active} onSelect={select} sections={sections} />
+          <ThemeToggle />
+        </div>
         <main className="main">{Active && <Active posts={posts} />}</main>
       </div>
     </Layout>
