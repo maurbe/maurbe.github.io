@@ -1,0 +1,24 @@
+/* ---------- shared text ---------- */
+.lede {
+  margin: 0 0 24px;
+  max-width: 680px;
+  font: 400 16px/1.45 var(--font);
+}
+
+.text {
+  margin: 0;
+  max-width: 680px;
+  font: 400 16px/1.7 var(--font);
+  color: var(--muted);
+}
+
+.item-title {
+  margin: 0 0 4px;
+  font: 600 16px/1.4 var(--font);
+}
+
+.meta {
+  margin: 0;
+  font: 400 14px/1.6 var(--font);
+  color: var(--muted);
+}

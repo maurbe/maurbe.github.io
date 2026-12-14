@@ -1,10 +1,11 @@
 import { graphql } from 'gatsby';
 import React from 'react';
 
-import Header from '../components/header';
-import Layout from '../components/layout';
-import SectionArt from '../components/section-art';
-import SEO from '../components/seo';
+import site from '../../content/site';
+import Header from '../components/Header';
+import Layout from '../components/Layout';
+import Seo from '../components/Seo';
+import Art from '../sections/Art';
 import NotFound from './404';
 
 // All Art & Science posts on one page (the home page shows them in a section).
@@ -14,10 +15,10 @@ const Blog = ({ data }) => {
 
   return (
     <Layout>
-      <SEO title="Art & Science" />
-      <Header metadata={data.site.siteMetadata} />
+      <Seo title={site.ui.artPageTitle} />
+      <Header />
       <div style={{ paddingTop: 32 }}>
-        <SectionArt posts={posts} />
+        <Art posts={posts} />
       </div>
     </Layout>
   );
@@ -27,19 +28,6 @@ export default Blog;
 
 export const pageQuery = graphql`
   query {
-    site {
-      siteMetadata {
-        name
-        tagline
-        description
-        cvVersion
-        email
-        github
-        ads
-        researchgate
-        orcid
-      }
-    }
     allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {
       edges {
         node {
@@ -49,7 +37,9 @@ export const pageQuery = graphql`
           frontmatter {
             title
             description
-            thumbnail
+            thumbnail {
+              publicURL
+            }
           }
         }
       }

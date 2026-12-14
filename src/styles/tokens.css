@@ -1,0 +1,35 @@
+/* ------------------------------------------------------------------
+ * Design tokens. Light only for now; the dark block is kept for later
+ * (enable by setting data-theme="dark" or "auto" on <html>).
+ * Palette: slate (sub-header + timeline colours).
+ * ------------------------------------------------------------------ */
+:root,
+[data-theme='light'] {
+  --bg: #fbfbfa;
+  --surface: #eef0f4;
+  --ink: #0d0f14;
+  --muted: #474c57;
+  --rule: #d5d9e0;
+  --accent: #1d4ed8;
+  /* palette: slate */
+  --sub: #3b4a63;
+  --wbar: #e3e7ee;
+  --whover: #cfd6e2;
+  --wsel: #1d4ed8;
+  --won: #ffffff;
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+[data-theme='dark'] {
+  --bg: #0d0f14;
+  --surface: #181b22;
+  --ink: #eef0f4;
+  --muted: #a3a9b5;
+  --rule: #2b303a;
+  --accent: #8fb0ff;
+  --sub: #a9b6cc;
+  --wbar: #232833;
+  --whover: #2e3542;
+  --wsel: #8fb0ff;
+  --won: #0d0f14;
+}

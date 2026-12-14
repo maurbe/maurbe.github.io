@@ -1,0 +1,54 @@
+/* ---------- blog posts ---------- */
+.post-title {
+  margin: 48px 0 4px;
+  font: 600 32px/1.2 var(--font);
+  letter-spacing: -0.01em;
+}
+
+.blog-content {
+  max-width: 768px;
+  margin-top: 32px;
+  font: 400 16px/1.7 var(--font);
+  color: var(--muted);
+}
+.blog-content a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.blog-content p,
+.blog-content ul,
+.blog-content ol,
+.gatsby-highlight {
+  margin-bottom: 1.5rem;
+}
+.blog-content ul,
+.blog-content ol {
+  margin-left: 2.5rem;
+}
+.blog-content ul li {
+  list-style: disc;
+}
+.blog-content ol li {
+  list-style: decimal;
+}
+.blog-content h1,
+.blog-content h2,
+.blog-content h3,
+.blog-content h4 {
+  margin: 1.5rem 0 0.75rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.blog-content h1 {
+  font-size: 28px;
+}
+.blog-content h2 {
+  font-size: 22px;
+}
+.blog-content h3 {
+  font-size: 18px;
+}
+.blog-content blockquote {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--rule);
+}

@@ -1,25 +1,33 @@
 import { graphql } from 'gatsby';
 import React, { useEffect, useState } from 'react';
 
-import Header from '../components/header';
-import Layout from '../components/layout';
-import SectionAbout from '../components/section-about';
-import SectionArt from '../components/section-art';
-import SectionExperience from '../components/section-experience';
-import SectionNav, { SECTIONS } from '../components/section-nav';
-import SectionProjects from '../components/section-projects';
-import SectionPublications from '../components/section-publications';
-import SectionSkills from '../components/section-skills';
-import SEO from '../components/seo';
-import publications from '../data/publications.json';
+import { defaultSection, sections as SECTIONS } from '../../content/sections';
+import Header from '../components/Header';
+import Layout from '../components/Layout';
+import SectionNav from '../components/SectionNav';
+import Seo from '../components/Seo';
+import About from '../sections/About';
+import Art from '../sections/Art';
+import Experience from '../sections/Experience';
+import Projects from '../sections/Projects';
+import Publications from '../sections/Publications';
+import Skills from '../sections/Skills';
 
-const DEFAULT_SECTION = 'about';
+// Section id (content/sections.js) → component.
+const COMPONENTS = {
+  about: About,
+  projects: Projects,
+  publications: Publications,
+  experience: Experience,
+  skills: Skills,
+  art: Art,
+};
+
 const isSection = (id) => SECTIONS.some((s) => s.id === id);
 
 const Index = ({ data }) => {
-  const meta = data.site.siteMetadata;
   const posts = data.allMarkdownRemark.edges;
-  const [active, setActive] = useState(DEFAULT_SECTION);
+  const [active, setActive] = useState(defaultSection);
 
   // keep the open section in the URL hash (#projects) so it can be linked
   useEffect(() => {
@@ -38,30 +46,15 @@ const Index = ({ data }) => {
   };
 
   const sections = SECTIONS.filter((s) => s.id !== 'art' || posts.length);
+  const Active = COMPONENTS[active];
 
   return (
     <Layout>
-      <SEO />
-      <Header metadata={meta} />
+      <Seo />
+      <Header />
       <div className="body">
         <SectionNav active={active} onSelect={select} sections={sections} />
-        <main className="main">
-          {active === 'about' && (
-            <SectionAbout about={meta.about} aboutBody={meta.aboutBody} />
-          )}
-          {active === 'projects' && <SectionProjects projects={meta.projects} />}
-          {active === 'publications' && (
-            <SectionPublications publications={publications} adsUrl={meta.ads} />
-          )}
-          {active === 'experience' && (
-            <SectionExperience
-              experience={meta.experience}
-              publications={publications}
-            />
-          )}
-          {active === 'skills' && <SectionSkills skills={meta.skills} />}
-          {active === 'art' && <SectionArt posts={posts} />}
-        </main>
+        <main className="main">{Active && <Active posts={posts} />}</main>
       </div>
     </Layout>
   );
@@ -71,40 +64,6 @@ export default Index;
 
 export const pageQuery = graphql`
   query {
-    site {
-      siteMetadata {
-        name
-        tagline
-        description
-        about
-        aboutBody
-        cvVersion
-        email
-        github
-        ads
-        researchgate
-        orcid
-        projects {
-          name
-          description
-          link
-          preview
-        }
-        experience {
-          label
-          name
-          institution
-          start
-          end
-          group
-          summary
-        }
-        skills {
-          name
-          description
-        }
-      }
-    }
     allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {
       edges {
         node {
@@ -112,10 +71,11 @@ export const pageQuery = graphql`
             slug
           }
           frontmatter {
-            date(formatString: "MMMM DD, YYYY")
             title
             description
-            thumbnail
+            thumbnail {
+              publicURL
+            }
           }
         }
       }

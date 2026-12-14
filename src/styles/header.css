@@ -1,0 +1,65 @@
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 72px;
+  align-items: flex-start;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.header__portrait {
+  display: block;
+  width: 150px;
+  height: 150px;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.header__text {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.header__name {
+  margin: 0 0 4px;
+  font: 600 40px/1.1 var(--font);
+  letter-spacing: -0.02em;
+}
+
+.header__tagline {
+  margin: 0 0 16px;
+  font: italic 400 16px/1.5 var(--font);
+  color: var(--sub);
+}
+
+.header__intro {
+  margin: 0 0 12px;
+  max-width: 680px;
+  font: 400 16px/1.65 var(--font);
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font: 600 12px/1 var(--font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.links a:hover,
+.links a:focus-visible {
+  color: var(--ink);
+}

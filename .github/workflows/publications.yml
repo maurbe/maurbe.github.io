@@ -22,12 +22,12 @@ jobs:
         run: node scripts/fetch-publications.mjs
       - name: Commit if changed
         run: |
-          if git diff --quiet -- src/data/publications.json; then
+          if git diff --quiet -- content/publications.json; then
             echo "No changes."; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/publications.json
+          git add content/publications.json
           git commit -m "Refresh publications from ADS"
           git push
-      # TODO: rebuild + deploy the site after a change (currently `npm run deploy` is manual).
+      # A new commit here triggers deploy.yml (via workflow_run) to rebuild the site.

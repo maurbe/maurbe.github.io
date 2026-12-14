@@ -1,0 +1,27 @@
+/* ---------- publications ---------- */
+.pub {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.pub:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 8px;
+  font: 600 12px/1 var(--font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.more-link:hover {
+  color: var(--ink);
+}

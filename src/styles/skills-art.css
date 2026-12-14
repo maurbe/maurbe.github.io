@@ -1,0 +1,33 @@
+/* ---------- skills + art ---------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+  max-width: 760px;
+}
+
+.art {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.art figcaption {
+  padding-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .grid-2,
+  .art {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

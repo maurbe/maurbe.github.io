@@ -1,37 +1,32 @@
 const path = require(`path`);
 const { createFilePath } = require(`gatsby-source-filesystem`);
 
+// One page per Art & Science post (content/art/<folder>/index.md → /blog/<folder>/).
 exports.createPages = async ({ graphql, actions }) => {
   const { createPage } = actions;
 
   const blogPost = path.resolve(`./src/templates/blog-post.jsx`);
-  const result = await graphql(
-    `
-      {
-        allMarkdownRemark(
-          sort: { fields: [frontmatter___date], order: DESC }
-          limit: 1000
-        ) {
-          edges {
-            node {
-              fields {
-                slug
-              }
-              frontmatter {
-                title
-              }
+  const result = await graphql(`
+    {
+      allMarkdownRemark(sort: { frontmatter: { date: DESC } }, limit: 1000) {
+        edges {
+          node {
+            fields {
+              slug
+            }
+            frontmatter {
+              title
             }
           }
         }
       }
-    `
-  );
+    }
+  `);
 
   if (result.errors) {
     throw result.errors;
   }
 
-  // Create blog posts pages.
   const posts = result.data.allMarkdownRemark.edges;
 
   posts.forEach((post, index) => {
@@ -50,6 +45,7 @@ exports.createPages = async ({ graphql, actions }) => {
   });
 };
 
+// URL of a post: /blog/ + its folder name (kept for existing links).
 exports.onCreateNode = ({ node, actions, getNode }) => {
   const { createNodeField } = actions;
 
@@ -68,25 +64,9 @@ exports.createSchemaCustomization = ({ actions }) => {
   const typeDefs = `
     type SiteSiteMetadata {
       siteUrl: String
-      name: String
       title: String
       description: String
       author: String
-      github: String
-      linkedin: String
-      researchgate: String
-      orcid: String
-      ads: String
-      about: String
-      projects: [SectionItem]
-      experience: [SectionItem]
-      skills: [SectionItem]
-    }
-
-    type SectionItem {
-      name: String!
-      description: String!
-      link: String!
     }
 
     type MarkdownRemark implements Node {
@@ -98,8 +78,9 @@ exports.createSchemaCustomization = ({ actions }) => {
       title: String
       description: String
       date: Date @dateformat
+      thumbnail: File @fileByRelativePath
     }
-    
+
     type Fields {
       slug: String
     }

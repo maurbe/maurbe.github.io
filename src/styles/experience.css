@@ -1,0 +1,96 @@
+/* ---------- experience timeline ---------- */
+.timeline {
+  position: relative;
+  height: 52px;
+  margin: 0 0 24px;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.stage__label {
+  display: block;
+  font: 500 13px/16px var(--font);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage__bar {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 3px;
+  background: var(--wbar);
+  overflow: hidden;
+  transition: background 0.2s;
+}
+
+.stage__year {
+  font: 500 12px/1 var(--font);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.stage:hover .stage__bar {
+  background: var(--whover);
+}
+.stage:hover .stage__year,
+.stage[aria-pressed='true'] {
+  color: var(--ink);
+}
+.stage[aria-pressed='true'] .stage__bar {
+  background: var(--wsel);
+}
+.stage[aria-pressed='true'] .stage__year {
+  color: var(--won);
+}
+
+.stage-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 32px;
+  padding-top: 4px;
+}
+
+.stage-detail__title {
+  margin: 0;
+  font: 600 18px/1.3 var(--font);
+}
+
+.stage-detail__dates {
+  margin: 0;
+  padding-top: 3px;
+  font: 500 14px/1.3 var(--font);
+  color: var(--muted);
+}
+
+.stage-detail__paper {
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  font: 400 15px/1.4 var(--font);
+}
+.stage-detail__paper:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (max-width: 640px) {
+  .stage-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

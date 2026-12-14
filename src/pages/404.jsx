@@ -1,19 +1,20 @@
 import React from 'react';
 import { Link } from 'gatsby';
 
-import Layout from '../components/layout';
-import SEO from '../components/seo';
+import site from '../../content/site';
+import Layout from '../components/Layout';
+import Seo from '../components/Seo';
 
 const NotFoundPage = () => (
   <Layout>
-    <SEO title="Not found" />
+    <Seo title={site.ui.notFoundTitle} />
     <h1 className="post-title" style={{ marginTop: 0 }}>
-      404: Not Found
+      {site.ui.notFoundHeading}
     </h1>
     <p className="text">
-      You just hit a route that doesn&apos;t exist.{' '}
+      {site.ui.notFoundText}{' '}
       <Link to="/" style={{ textDecoration: 'underline', color: 'var(--ink)' }}>
-        Return to safety
+        {site.ui.notFoundLink}
       </Link>
       .
     </p>

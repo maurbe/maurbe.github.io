@@ -1,14 +1,16 @@
-// Fetch publications from NASA ADS by ORCID and write src/data/publications.json.
+// Fetch publications from NASA ADS by ORCID and write content/publications.json.
 //
-//   ADS_TOKEN=... node scripts/fetch-publications.mjs
+//   ADS_TOKEN=... npm run fetch:pubs
 //
 // The token stays server-side (GitHub Actions secret ADS_TOKEN); the site only
 // reads the generated JSON at build time. Needs Node 18+ (global fetch).
 import { writeFile } from 'node:fs/promises';
 
-const ORCID = process.env.ORCID_ID || '0000-0002-2930-9509';
+import site from '../content/site.js';
+
+const ORCID = process.env.ORCID_ID || site.orcidId;
 const TOKEN = process.env.ADS_TOKEN;
-const OUT = new URL('../src/data/publications.json', import.meta.url);
+const OUT = new URL('../content/publications.json', import.meta.url);
 
 if (!TOKEN) {
   console.error('ADS_TOKEN is not set; leaving publications.json unchanged.');
