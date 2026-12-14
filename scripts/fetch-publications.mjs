@@ -50,6 +50,7 @@ const pubs = (response.docs || []).map((d) => ({
   date: d.pubdate || `${d.year}-00-00`, // YYYY-MM-DD, DD/MM may be 00
   journal: d.pub || '',
   doi: d.doi ? d.doi[0] : '',
+  firstAuthor: /^bernardini\b/i.test((d.author && d.author[0]) || ''),
   refereed: (d.property || []).includes('REFEREED'),
   url: `https://ui.adsabs.harvard.edu/abs/${encodeURIComponent(d.bibcode)}/abstract`,
 }));

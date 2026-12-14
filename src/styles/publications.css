@@ -11,6 +11,32 @@
   border-top: 0;
 }
 
+.pub__doi {
+  color: var(--faint);
+}
+
+/* paper title links (Publications + Experience): underline on hover;
+   first-author papers carry a dotted underline that turns solid on hover */
+.paper-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition:
+    color 0.15s,
+    text-decoration-color 0.15s;
+}
+.paper-link--first {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--muted);
+}
+.paper-link:hover,
+.paper-link:focus-visible {
+  color: var(--accent);
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent);
+}
+
 .more-link {
   display: inline-flex;
   align-items: center;

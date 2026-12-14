@@ -10,7 +10,9 @@
   --ink: #0d0f14;
   --muted: #474c57;
   --rule: #d5d9e0;
+  --faint: #6b7280; /* DOIs and other tertiary text (4.7:1 on --bg) */
   --accent: #1d4ed8;
+  --radius: 3px; /* timeline bars, art thumbnails */
   /* palette: slate */
   --sub: #3b4a63;
   --wbar: #e3e7ee;
@@ -26,6 +28,7 @@
   --ink: #eef0f4;
   --muted: #a3a9b5;
   --rule: #2b303a;
+  --faint: #8a909c;
   --accent: #8fb0ff;
   --sub: #a9b6cc;
   --wbar: #232833;

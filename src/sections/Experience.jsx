@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 
 import experience from '../../content/experience';
 import publications from '../../content/publications.json';
+import { journalAbbrev, monthYear, paperLinkClass } from '../components/paper';
 
 // Texts: content/experience.js
 //
@@ -89,23 +90,28 @@ const Experience = () => {
 
       {s && (
         <div className="stage-detail">
-          <h3 className="stage-detail__title">{s.name}</h3>
-          <p className="stage-detail__dates">
-            {fmt(s.start)} – {s.end ? fmt(s.end) : 'present'}
-          </p>
-          <div>
-            <p className="meta stage-detail__institution">{s.institution}</p>
-            {s.group && <p className="text stage-detail__group">{s.group}</p>}
+          <div className="stage-detail__main">
+            <h3 className="stage-detail__title">{s.name}</h3>
+            <p className="stage-detail__institution">{s.institution}</p>
+            {s.group && <p className="stage-detail__group">{s.group}</p>}
             {s.summary && (
-              <p className="text stage-detail__summary">{s.summary}</p>
+              <p className="stage-detail__summary">{s.summary}</p>
             )}
           </div>
-          <div className="stage-detail__papers">
+          <div className="stage-detail__side">
+            <p className="stage-detail__dates">
+              {fmt(s.start)} – {s.end ? fmt(s.end) : 'present'}
+            </p>
             {papers.slice(0, 4).map((p) => (
               <p key={p.bibcode || p.title} className="stage-detail__paper">
-                <a href={p.url}>{p.title}</a>{' '}
-                <span className="meta stage-detail__journal">
-                  {p.journal} {p.year}
+                <span className="stage-detail__month">{monthYear(p)}</span>
+                <span>
+                  <a className={paperLinkClass(p)} href={p.url}>
+                    {p.title}
+                  </a>
+                  <span className="stage-detail__journal">
+                    {journalAbbrev(p)}
+                  </span>
                 </span>
               </p>
             ))}
