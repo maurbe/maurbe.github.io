@@ -1,1 +1,101 @@
-[]
+[
+  {
+    "bibcode": "2026MNRAS.551g1492C",
+    "title": "The nature of post-starburst galaxies: real deal or masquerading impostors?",
+    "authors": "Cenci et al.",
+    "year": "2026",
+    "date": "2026-09-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnras/stag1492",
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2026MNRAS.551g1492C/abstract"
+  },
+  {
+    "bibcode": "2026MNRAS.548ag204B",
+    "title": "Unveiling the dark Universe with H I and EMBER-2",
+    "authors": "Bernardini et al.",
+    "year": "2026",
+    "date": "2026-05-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnras/stag204",
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2026MNRAS.548ag204B/abstract"
+  },
+  {
+    "bibcode": "2025MNRAS.538.1201B",
+    "title": "EMBER-2: emulating baryons from dark matter across cosmic time with deep modulation networks",
+    "authors": "Bernardini et al.",
+    "year": "2025",
+    "date": "2025-04-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnras/staf341",
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2025MNRAS.538.1201B/abstract"
+  },
+  {
+    "bibcode": "2024MNRAS.532.3847T",
+    "title": "The H I covering fraction of Lyman Limit Systems in FIRE haloes",
+    "authors": "Tortora et al.",
+    "year": "2024",
+    "date": "2024-08-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnras/stae1738",
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.532.3847T/abstract"
+  },
+  {
+    "bibcode": "2024ApJ...961L..40C",
+    "title": "Starburst-induced Gas─Star Kinematic Misalignment",
+    "authors": "Cenci et al.",
+    "year": "2024",
+    "date": "2024-02-00",
+    "journal": "The Astrophysical Journal Letters",
+    "doi": "10.3847/2041-8213/ad1ffb",
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2024ApJ...961L..40C/abstract"
+  },
+  {
+    "bibcode": "2024MNRAS.527.7871C",
+    "title": "Starbursts driven by central gas compaction",
+    "authors": "Cenci et al.",
+    "year": "2024",
+    "date": "2024-01-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnras/stad3709",
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.7871C/abstract"
+  },
+  {
+    "bibcode": "2023MNRAS.525.5388B",
+    "title": "The inefficiency of stellar feedback in driving galactic outflows in massive galaxies at high redshift",
+    "authors": "Bassini et al.",
+    "year": "2023",
+    "date": "2023-11-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnras/stad2617",
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2023MNRAS.525.5388B/abstract"
+  },
+  {
+    "bibcode": "2023MNRAS.522.3831F",
+    "title": "FIREbox: simulating galaxies at high dynamic range in a cosmological volume",
+    "authors": "Feldmann et al.",
+    "year": "2023",
+    "date": "2023-07-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnras/stad1205",
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2023MNRAS.522.3831F/abstract"
+  },
+  {
+    "bibcode": "2022MNRAS.509.1323B",
+    "title": "From EMBER to FIRE: predicting high resolution baryon fields from dark matter simulations with deep learning",
+    "authors": "Bernardini et al.",
+    "year": "2022",
+    "date": "2022-01-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnras/stab3088",
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2022MNRAS.509.1323B/abstract"
+  }
+]
