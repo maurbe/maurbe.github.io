@@ -48,6 +48,18 @@
     "url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.532.3847T/abstract"
   },
   {
+    "bibcode": "2024MNRAS.532L..14B",
+    "title": "Inflow and outflow properties, not total gas fractions, drive the evolution of the mass-metallicity relation",
+    "authors": "Bassini et al.",
+    "year": "2024",
+    "date": "2024-07-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnrasl/slae036",
+    "firstAuthor": false,
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2024MNRAS.532L..14B/abstract"
+  },
+  {
     "bibcode": "2024ApJ...961L..40C",
     "title": "Starburst-induced Gas─Star Kinematic Misalignment",
     "authors": "Cenci et al.",
@@ -106,5 +118,29 @@
     "firstAuthor": true,
     "refereed": true,
     "url": "https://ui.adsabs.harvard.edu/abs/2022MNRAS.509.1323B/abstract"
+  },
+  {
+    "bibcode": "2020MNRAS.498.4577B",
+    "title": "Towards a polarization prediction for LISA via intensity interferometry",
+    "authors": "Baumgartner et al.",
+    "year": "2020",
+    "date": "2020-11-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnras/staa2638",
+    "firstAuthor": false,
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2020MNRAS.498.4577B/abstract"
+  },
+  {
+    "bibcode": "2020MNRAS.496.5116B",
+    "title": "Predicting dark matter halo formation in N-body simulations with deep regression networks",
+    "authors": "Bernardini et al.",
+    "year": "2020",
+    "date": "2020-08-00",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "doi": "10.1093/mnras/staa1911",
+    "firstAuthor": true,
+    "refereed": true,
+    "url": "https://ui.adsabs.harvard.edu/abs/2020MNRAS.496.5116B/abstract"
   }
 ]
